@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mesin Penetas Telur Murai Batu</title>
+    <style>
+      /* CSS LENGKAP DARI FILE-MU DITARUH DI SINI */
+      /* (Tidak saya tampilkan lagi di sini agar ringkas, cukup salin-tempel dari file aslinya) */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+      }
+
+      .header {
+        background: linear-gradient(135deg, #2c3e50, #3498db);
+        color: white;
+        padding: 40px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .header::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+        animation: float 20s linear infinite;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateX(-50px) translateY(-50px);
+        }
+        100% {
+          transform: translateX(50px) translateY(50px);
+        }
+      }
+
+      .header-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .header h1 {
+        font-size: 3em;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+      }
+
+      .header p {
+        font-size: 1.3em;
+        opacity: 0.9;
+        margin-bottom: 20px;
+      }
+
+      .status-badge {
+        display: inline-block;
+        background: rgba(46, 204, 113, 0.2);
+        color: #2ecc71;
+        padding: 8px 16px;
+        border-radius: 25px;
+        border: 2px solid #2ecc71;
+        font-weight: bold;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .main-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+        padding: 40px;
+      }
+
+      .panel {
+        background: rgba(248, 249, 250, 0.8);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .panel:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+      }
+
+      .panel h2 {
+        color: #2c3e50;
+        margin-bottom: 25px;
+        font-size: 1.8em;
+        text-align: center;
+        position: relative;
+      }
+
+      .panel h2::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 50px;
+        height: 3px;
+        background: linear-gradient(45deg, #3498db, #2980b9);
+        border-radius: 2px;
+      }
+
+      .sensor-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding: 20px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+        border-radius: 12px;
+        border-left: 5px solid #3498db;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+      }
+
+      .sensor-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .sensor-label {
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 1.1em;
+      }
+
+      .sensor-value {
+        font-size: 1.8em;
+        font-weight: bold;
+        color: #e74c3c;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+      }
+
+      .temperature {
+        color: #f39c12 !important;
+      }
+
+      .humidity {
+        color: #3498db !important;
+      }
+
+      .control-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        padding: 20px;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+        border-radius: 12px;
+        border-left: 5px solid #e74c3c;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+      }
+
+      .control-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .control-label {
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 1.1em;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 70px;
+        height: 40px;
+      }
+
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, #bdc3c7, #95a5a6);
+        transition: 0.4s;
+        border-radius: 40px;
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 32px;
+        width: 32px;
+        left: 4px;
+        bottom: 4px;
+        background: linear-gradient(145deg, #ffffff, #e6e6e6);
+        transition: 0.4s;
+        border-radius: 50%;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      input:checked + .slider {
+        background: linear-gradient(45deg, #27ae60, #2ecc71);
+      }
+
+      input:checked + .slider:before {
+        transform: translateX(30px);
+      }
+
+      .status-indicator {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        position: relative;
+      }
+
+      .status-on {
+        background: radial-gradient(circle, #27ae60, #2ecc71);
+        box-shadow: 0 0 15px rgba(39, 174, 96, 0.8);
+        animation: glow 2s ease-in-out infinite alternate;
+      }
+
+      .status-off {
+        background: radial-gradient(circle, #e74c3c, #c0392b);
+        box-shadow: 0 0 10px rgba(231, 76, 60, 0.5);
+      }
+
+      @keyframes glow {
+        from {
+          box-shadow: 0 0 15px rgba(39, 174, 96, 0.8);
+        }
+        to {
+          box-shadow: 0 0 25px rgba(39, 174, 96, 1);
+        }
+      }
+
+      .camera-section {
+        grid-column: 1 / -1;
+        background: rgba(248, 249, 250, 0.8);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        text-align: center;
+      }
+
+      .camera-frame {
+        width: 100%;
+        max-width: 800px;
+        height: 500px;
+        border: 4px solid #3498db;
+        border-radius: 15px;
+        background: linear-gradient(135deg, #2c3e50, #34495e);
+        margin: 25px auto;
+        display: block;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .camera-placeholder {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1.5em;
+        text-align: center;
+      }
+
+      .settings-section {
+        grid-column: 1 / -1;
+        background: rgba(248, 249, 250, 0.8);
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(5px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .settings-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        margin-bottom: 30px;
+      }
+
+      .setting-item {
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7));
+        padding: 20px;
+        border-radius: 12px;
+        border-left: 5px solid #e74c3c;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+      }
+
+      .setting-item:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      }
+
+      .setting-item label {
+        display: block;
+        margin-bottom: 10px;
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 1.1em;
+      }
+
+      .setting-item input {
+        width: 100%;
+        padding: 12px 15px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .setting-item input:focus {
+        outline: none;
+        border-color: #3498db;
+        box-shadow: 0 0 10px rgba(52, 152, 219, 0.3);
+        transform: scale(1.02);
+      }
+
+      .btn {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+        background: linear-gradient(135deg, #2980b9, #3498db);
+      }
+
+      .btn:active {
+        transform: translateY(-1px);
+      }
+
+      .data-chart {
+        margin-top: 20px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.5);
+        border-radius: 10px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .chart-line {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        right: 20px;
+        height: 2px;
+        background: linear-gradient(90deg, #3498db, #e74c3c);
+        border-radius: 1px;
+        animation: chart-pulse 3s ease-in-out infinite;
+      }
+
+      @keyframes chart-pulse {
+        0%,
+        100% {
+          opacity: 0.5;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      .alert {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: linear-gradient(135deg, #e74c3c, #c0392b);
+        color: white;
+        padding: 15px 25px;
+        border-radius: 8px;
+        box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        z-index: 1000;
+        transform: translateX(400px);
+        transition: transform 0.3s ease;
+      }
+
+      .alert.show {
+        transform: translateX(0);
+      }
+
+      @media (max-width: 768px) {
+        .main-content {
+          grid-template-columns: 1fr;
+          padding: 20px;
+        }
+
+        .header h1 {
+          font-size: 2.2em;
+        }
+
+        .header p {
+          font-size: 1.1em;
+        }
+
+        .settings-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .camera-frame {
+          height: 300px;
+        }
+
+        .panel {
+          padding: 20px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 10px;
+        }
+
+        .header {
+          padding: 25px 20px;
+        }
+
+        .header h1 {
+          font-size: 1.8em;
+        }
+
+        .main-content {
+          padding: 15px;
+          gap: 20px;
+        }
+
+        .sensor-value {
+          font-size: 1.5em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <div class="header-content">
+          <h1>Mesin Penetas Telur Murai Batu</h1>
+          <p>Sistem Monitoring dan Kontrol Otomatis</p>
+          <div class="status-badge" id="systemStatus">Menghubungkan...</div>
+        </div>
+      </div>
+
+      <div class="main-content">
+        <div class="panel">
+          <h2>Data Sensor</h2>
+          <div class="sensor-item">
+            <span class="sensor-label">Suhu Ruangan</span>
+            <span class="sensor-value temperature" id="temperature">--.- °C</span>
+          </div>
+          <div class="sensor-item">
+            <span class="sensor-label">Kelembaban</span>
+            <span class="sensor-value humidity" id="humidity">-- %</span>
+          </div>
+          <div class="sensor-item">
+            <span class="sensor-label">Terakhir Update</span>
+            <span class="sensor-value" id="lastUpdate" style="color: #7f8c8d; font-size: 1.2em">--:--:--</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>Kontrol Perangkat</h2>
+          <div class="control-item">
+            <span class="control-label">Lampu Pemanas</span>
+            <label class="switch">
+              <input type="checkbox" id="lampuSwitch" onchange="controlDevice('lampu')" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="control-item">
+            <span class="control-label">Kipas Ventilasi</span>
+            <label class="switch">
+              <input type="checkbox" id="kipasSwitch" onchange="controlDevice('kipas')" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <hr style="margin: 20px 0; border: 1px solid #eee" />
+          <div class="control-item">
+            <span class="control-label">Motor Pemutar</span>
+            <button class="btn" id="motorButton" onclick="putarMotorManual()">Putar Sekali</button>
+          </div>
+          <hr style="margin: 20px 0; border: 1px solid #eee" />
+          <div class="control-item">
+            <span class="control-label">Mode Otomatis</span>
+            <label class="switch">
+              <input type="checkbox" id="modeOtomatisSwitch" onchange="controlDevice('modeOtomatis')" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="camera-section">
+          <h2>Live Streaming ESP32-CAM</h2>
+          <div class="camera-frame">
+            <img src="" alt="Live camera feed" style="width: 100%; height: 100%; object-fit: cover; border-radius: 11px" id="cameraStream" />
+            <div class="camera-placeholder">
+              <div id="cameraStatus">Masukkan IP Kamera di Pengaturan</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h2>Pengaturan</h2>
+          <div class="settings-grid">
+            <div class="setting-item">
+              <label for="cameraIP">IP Kamera ESP32</label>
+              <input type="text" id="cameraIP" placeholder="Contoh: 192.168.1.7" />
+            </div>
+          </div>
+          <div style="text-align: center">
+            <button class="btn" onclick="saveSettings()">Terapkan & Simpan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+    <script>
+      // Your web app's Firebase configuration (Sudah Benar)
+      const firebaseConfig = {
+        apiKey: "AIzaSyD7HRI9-GWPdfQt33qzvN3uZaVMEstMDeg",
+        authDomain: "inkubator-murai-iot.firebaseapp.com",
+        databaseURL: "https://inkubator-murai-iot-default-rtdb.asia-southeast1.firebasedatabase.app",
+        projectId: "inkubator-murai-iot",
+        storageBucket: "inkubator-murai-iot.firebasestorage.app",
+        messagingSenderId: "847355646043",
+        appId: "1:847355646043:web:20bea9057c82cc1afb6f7e",
+      };
+
+      // Initialize Firebase (Menggunakan cara versi 8)
+      firebase.initializeApp(firebaseConfig);
+
+      // Mengambil referensi database (Menggunakan cara versi 8)
+      const database = firebase.database();
+      const systemStatusEl = document.getElementById("systemStatus");
+      const dataInkubatorRef = database.ref("/inkubator/monitoring");
+      const monitoringRef = database.ref("/inkubator/monitoring");
+      const kontrolRef = database.ref("/inkubator/kontrol");
+
+      function updateControlUI(isAuto) {
+        // Mengambil elemen tombol lampu dan kipas
+        const lampSwitch = document.getElementById("lampuSwitch");
+        const fanSwitch = document.getElementById("kipasSwitch");
+        const motorButton = document.getElementById("motorButton");
+
+        if (isAuto) {
+          // Jika mode otomatis ON, matikan tombol manual
+          lampSwitch.disabled = true;
+          fanSwitch.disabled = true;
+          motorButton.disabled = true;
+          //  style agar terlihat nonaktif
+          lampSwitch.parentElement.style.opacity = 0.5;
+          fanSwitch.parentElement.style.opacity = 0.5;
+          motorButton.style.opacity = 0.5;
+          motorButton.style.cursor = "not-allowed";
+        } else {
+          // Jika mode otomatis OFF, nyalakan tombol manual
+          lampSwitch.disabled = false;
+          fanSwitch.disabled = false;
+          motorButton.disabled = false;
+          lampSwitch.parentElement.style.opacity = 1;
+          fanSwitch.parentElement.style.opacity = 1;
+          motorButton.style.opacity = 1;
+          motorButton.style.cursor = "pointer";
+        }
+      }
+
+      // === LISTENER UNTUK DATA SENSOR (DARI ALAT KE WEB) ===
+      monitoringRef.on("value", (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+          document.getElementById("temperature").textContent = data.suhu.toFixed(1) + "°C";
+          document.getElementById("humidity").textContent = data.kelembapan + "%";
+          document.getElementById("lastUpdate").textContent = new Date().toLocaleTimeString();
+          systemStatusEl.textContent = "Sistem Aktif & Terhubung";
+        } else {
+          systemStatusEl.textContent = "Menunggu Data Sensor...";
+        }
+      });
+
+      // === LISTENER UNTUK STATUS KONTROL (AGAR POSISI TOGGLE SESUAI) ===
+      kontrolRef.on("value", (snapshot) => {
+        const data = snapshot.val();
+        if (data) {
+          console.log("Status awal diterima dari Firebase:", data);
+          // Update posisi toggle switch sesuai data awal dari Firebase
+          document.getElementById("lampuSwitch").checked = data.lampu;
+          document.getElementById("kipasSwitch").checked = data.kipas;
+          document.getElementById("modeOtomatisSwitch").checked = data.modeOtomatis;
+          updateControlUI(data.modeOtomatis);
+        }
+      });
+
+      function putarMotorManual() {
+        console.log("Mengirim perintah: Putar Motor");
+        // Mengirim timestamp sebagai 'trigger' ke Firebase
+        database.ref("/inkubator/kontrol/putarMotor").set(Date.now());
+      }
+
+      // === FUNGSI UNTUK MENGIRIM PERINTAH KONTROL (DARI WEB KE ALAT) ===
+      function controlDevice(device) {
+        const isChecked = document.getElementById(device + "Switch").checked;
+        console.log(`Mengirim perintah: ${device} -> ${isChecked}`);
+        if (device === "modeOtomatis" && isChecked === true) {
+          console.log("Mode Otomatis diaktifkan. Mereset kontrol manual ke OFF...");
+          // Matikan lampu dan kipas secara otomatis di Firebase
+          database.ref("/inkubator/kontrol/lampu").set(false);
+          database.ref("/inkubator/kontrol/kipas").set(false);
+        }
+
+        // Mengirim nilai true/false ke path yang sesuai di Firebase
+        database.ref(`/inkubator/kontrol/${device}`).set(isChecked);
+      }
+
+      // 5. "Listener" yang akan berjalan setiap kali ada data baru dari ESP32
+      dataInkubatorRef.on("value", (snapshot) => {
+        const data = snapshot.val();
+
+        // Cek apakah data ada
+        if (data) {
+          console.log("Data baru diterima:", data);
+
+          // Update elemen HTML dengan data yang baru diterima
+          document.getElementById("temperature").textContent = data.suhu.toFixed(1) + "°C";
+          document.getElementById("humidity").textContent = data.kelembapan + "%";
+          document.getElementById("lastUpdate").textContent = new Date().toLocaleTimeString();
+          systemStatusEl.textContent = "Sistem Aktif & Terhubung";
+          systemStatusEl.style.background = "rgba(46, 204, 113, 0.2)";
+          systemStatusEl.style.color = "#2ecc71";
+          systemStatusEl.style.borderColor = "#2ecc71";
+        } else {
+          console.log("Belum ada data di Firebase.");
+          systemStatusEl.textContent = "Menunggu Data Pertama...";
+        }
+      });
+
+      // --- FUNGSI UNTUK KAMERA & PENGATURAN ---
+
+      // Fungsi untuk menyimpan pengaturan dan memulai stream kamera
+      function saveSettings() {
+        const cameraIP = document.getElementById("cameraIP").value;
+        if (cameraIP) {
+          // Simpan IP ke local storage agar tidak hilang saat refresh
+          localStorage.setItem("cameraIP", cameraIP);
+          updateCameraStream(cameraIP);
+        } else {
+          alert("Harap masukkan IP Address kamera!");
+        }
+      }
+
+      // Fungsi untuk mengupdate sumber gambar kamera
+      function updateCameraStream(ip) {
+        const cameraStreamEl = document.getElementById("cameraStream");
+        const cameraStatusEl = document.getElementById("cameraStatus");
+        const streamUrl = `http://${ip}/stream`;
+
+        cameraStatusEl.textContent = `Mencoba terhubung ke ${streamUrl}...`;
+        cameraStreamEl.src = streamUrl;
+
+        // Tampilkan placeholder saat loading
+        cameraStreamEl.style.display = "none";
+        document.querySelector(".camera-placeholder").style.display = "block";
+
+        // Handler jika kamera berhasil memuat gambar
+        cameraStreamEl.onload = () => {
+          cameraStreamEl.style.display = "block";
+          document.querySelector(".camera-placeholder").style.display = "none";
+        };
+
+        // Handler jika kamera gagal terhubung
+        cameraStreamEl.onerror = () => {
+          cameraStreamEl.style.display = "none";
+          document.querySelector(".camera-placeholder").style.display = "block";
+          cameraStatusEl.textContent = "Gagal terhubung. Cek kembali IP Address & koneksi.";
+        };
+      }
+
+      // Cek apakah ada IP yang tersimpan saat halaman dimuat
+      window.addEventListener("load", () => {
+        const savedIP = localStorage.getItem("cameraIP");
+        if (savedIP) {
+          document.getElementById("cameraIP").value = savedIP;
+          updateCameraStream(savedIP);
+        }
+      });
+    </script>
+  </body>
+</html>
